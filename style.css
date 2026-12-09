@@ -58,7 +58,8 @@ main:focus { outline: none; }
   pointer-events: none;
   right: 0;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-50%)
+  scale(1.2);
   width: min(100%, 20rem);
   aspect-ratio: 330 / 202;
   /* Dellus-Gur et al. (2013), Fig. 1c. Show the lower-right 330 × 202 pixels.
