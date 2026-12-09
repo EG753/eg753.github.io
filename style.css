@@ -50,6 +50,35 @@ main { padding-bottom: 4rem; }
 main:focus { outline: none; }
 .profile { display: flex; align-items: center; justify-content: center; gap: clamp(1.5rem, 4vw, 2.7rem); margin-block: 3.25rem; }
 .portrait { width: 9.4rem; height: 9.4rem; border-radius: 50%; object-fit: cover; object-position: 50% 46%; }
+.identity { position: relative; isolation: isolate; }
+.identity::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(100%, 20rem);
+  aspect-ratio: 330 / 202;
+  /* Dellus-Gur et al. (2013), Fig. 1c. Show the lower-right 330 × 202 pixels.
+     Source: https://ars.els-cdn.com/content/image/1-s2.0-S0022283613002003-gr1.jpg */
+  background: url("dellus-gur-2013-figure-1.jpg") right bottom / 207.5758% 294.5545% no-repeat;
+  mask-image: radial-gradient(ellipse 76% 69% at 55% 48%, black 39%, transparent 85%);
+  opacity: .54;
+}
+:root[data-theme="dark"] .identity::before {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+  opacity: .42;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .identity::before {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+    opacity: .42;
+  }
+}
 h1,h2,h3,p,ol,ul { margin: 0; }
 h1,h2 { color: var(--ink); }
 h1 { font-size: clamp(1.8rem, 3.5vw, 2.45rem); letter-spacing: -.065em; font-weight: 400; line-height: 1.18; }
